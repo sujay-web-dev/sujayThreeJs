@@ -1,101 +1,114 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 
-import { styles } from "../styles";
-import { navLinks } from "../constants";
-import { logo, menu, close } from "../assets";
+import { profile, sections } from "../constants";
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
   return (
-    <nav
-      className={`${
-        styles.paddingX
-      } w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary" : "bg-transparent"
-      }`}
-    >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
-          <p className="text-white text-[18px] font-bold cursor-pointer flex ">
-            Sujay &nbsp;<span className="sm:block hidden text-[18px]">|&nbsp;</span>
-            <span className="sm:block hidden text-[16px] mt-0.5">&nbsp;React . Node . Solidity </span>
-          </p>
-        </Link>
+    <>
+      <nav
+        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
+          scrolled ? "bg-ink/80 backdrop-blur-md border-b border-white/5" : "bg-transparent"
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 h-16 flex items-center justify-between">
+          <a href="#top" className="group flex items-center gap-3" aria-label="Back to top">
+            <span className="grid place-items-center h-8 w-8 rounded-md bg-bone text-ink font-display font-bold text-[13px] tracking-tight">
+              SW
+            </span>
+            <span className="hidden sm:block lg:hidden min-[1700px]:block font-mono text-[12px] uppercase tracking-[0.16em] text-bone">
+              Sujay Wadavadagi
+              <span className="text-muted"> / {profile.title}</span>
+            </span>
+          </a>
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer`}
-              onClick={() => setActive(nav.title)}
+          <ul className="hidden lg:flex items-center gap-5 xl:gap-7 font-mono text-[12px] uppercase tracking-[0.14em]">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="nav-link text-muted hover:text-bone transition-colors">
+                  <span className="text-signal/80 mr-1.5">{s.index}</span>
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={profile.resume}
+              download={profile.resumeFileName}
+              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-signal px-4 py-2 font-mono text-[12px] uppercase tracking-[0.14em] text-ink font-medium hover:bg-signal-soft transition-colors"
             >
-              <a href={`#${nav.id}`}>{nav.title}</a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain"
-            onClick={() => setToggle(!toggle)}
-          />
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
+              Resume ↓
+            </a>
+            <button
+              type="button"
+              className="lg:hidden font-mono text-[12px] uppercase tracking-[0.16em] text-bone border border-white/20 rounded-full px-4 py-2"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? "Close" : "Menu"}
+            </button>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            className="fixed inset-0 z-30 bg-ink/95 backdrop-blur-md lg:hidden flex flex-col justify-center px-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <ul className="space-y-3">
+              {sections.map((s, i) => (
+                <motion.li
+                  key={s.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.05 * i }}
+                >
+                  <a
+                    href={`#${s.id}`}
+                    onClick={() => setOpen(false)}
+                    className="flex items-baseline gap-4 font-display text-[42px] leading-none tracking-tight text-bone"
+                  >
+                    <span className="font-mono text-[12px] text-signal">{s.index}</span>
+                    {s.title}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <a
+              href={profile.resume}
+              download={profile.resumeFileName}
+              onClick={() => setOpen(false)}
+              className="mt-10 inline-flex w-fit items-center gap-2 rounded-full bg-signal px-5 py-3 font-mono text-[13px] uppercase tracking-[0.14em] text-ink"
+            >
+              Download resume ↓
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

@@ -1,26 +1,36 @@
-import React, { useState } from "react";
+import React from "react";
 
-import { BallCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { technologies } from "../constants";
+import { skillGroups } from "../constants";
+import { Reveal, SectionHeader, SectionWrapper } from "../hoc";
 
-const Tech = () => {
-  const [timeoutBool, setimeoutBool] = useState(false);
+const Tech = () => (
+  <>
+    <SectionHeader id="skills" kicker="Stack & practice" />
+    <Reveal as="h2" className="mt-14 font-display text-bone text-[40px] sm:text-[64px] leading-[1] tracking-tight">
+      The toolkit<span className="text-signal">.</span>
+    </Reveal>
 
-  setTimeout(() => {
-    setimeoutBool(true);
-  }, 1000);
-
-  return (
-    <div className="flex flex-row flex-wrap justify-center gap-1">
-      {timeoutBool &&
-        technologies.map((technology) => (
-          <div className="w-20 h-20 m-1 flex justify-center items-center" key={technology.name}>
-            <BallCanvas icon={technology.icon} />
+    <ul className="mt-14 border-t border-white/10">
+      {skillGroups.map((group, i) => (
+        <Reveal as="li" key={group.title} delay={i * 0.05}>
+          <div className="skill-row group grid grid-cols-1 gap-3 md:grid-cols-[80px_280px_1fr] items-baseline py-6 border-b border-white/10">
+            <span className="font-mono text-[12px] text-signal">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="font-display text-bone text-[22px] sm:text-[26px] tracking-tight transition-transform duration-500 group-hover:translate-x-2">
+              {group.title}
+            </h3>
+            <p className="min-w-0 text-[15px] sm:text-[16px] leading-relaxed text-muted">
+              {group.items.map((item, j) => (
+                <React.Fragment key={item}>
+                  <span className="text-bone/90 transition-colors group-hover:text-bone">{item}</span>
+                  {j < group.items.length - 1 && <span className="mx-2 text-white/20">/</span>}
+                </React.Fragment>
+              ))}
+            </p>
           </div>
-        ))}
-    </div>
-  );
-};
+        </Reveal>
+      ))}
+    </ul>
+  </>
+);
 
-export default SectionWrapper(Tech, "");
+export default SectionWrapper(Tech, "skills");

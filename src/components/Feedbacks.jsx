@@ -1,87 +1,73 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
 
-import { styles } from "../styles";
-import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
-import { award, closeLogo, Hackathon, view } from "../assets";
-import { FaDownload } from 'react-icons/fa';
-
+import { recognitions } from "../constants";
+import { Reveal, SectionHeader, SectionWrapper } from "../hoc";
 
 const Feedbacks = () => {
+  const [preview, setPreview] = useState(null);
 
-  const [showPopup, setShowPopup] = useState(false);
-  const [imgPath, setImgPath] = useState(null);
-  const body = document.querySelector("body");
-
-  const handlePopup = (img) => {
-    setShowPopup(true);
-    setImgPath(img);
-  }
-
-  const closeModal = function (e) {
-    setShowPopup(false)
-  };
-
-  const onButtonClick = () => {
-    // using Java Script method to get PDF file
-    fetch('Sujay_UI_Resume.pdf').then(response => {
-      response.blob().then(blob => {
-        // Creating new object of PDF file
-        const fileURL = window.URL.createObjectURL(blob);
-        // Setting various property values
-        let alink = document.createElement('a');
-        alink.href = fileURL;
-        alink.download = 'Sujay_UI_Resume.pdf';
-        alink.click();
-      })
-    })
-  }
+  useEffect(() => {
+    if (!preview) return undefined;
+    const onKey = (e) => e.key === "Escape" && setPreview(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [preview]);
 
   return (
-    <div className={`mt-12 bg-black-100 rounded-[20px]`}>
-      <div
-        className={`bg-tertiary rounded-2xl ${styles.padding} min-h-[300px]`}
-      >
+    <>
+      <SectionHeader id="recognition" kicker="Awards · mentoring" />
+      <Reveal as="h2" className="mt-14 font-display text-bone text-[40px] sm:text-[64px] leading-[1] tracking-tight">
+        Recognition<span className="text-signal">.</span>
+      </Reveal>
 
-        {showPopup && (
-          <div className="popupOverlay relative z-0">
-            <div className="popupOverlay__card">
-              <img src={closeLogo} onClick={() => closeModal()} className="popupOverlay__close" alt="" srcset="" />
-              <img src={imgPath} alt="" srcset="" className="popupOverlay__img" />
+      <div className="mt-14 grid gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden md:grid-cols-2">
+        {recognitions.map((item, i) => (
+          <Reveal key={item.title} delay={i * 0.08} className="bg-ink/90 p-6 sm:p-8 flex flex-col">
+            <div className="flex items-start justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              <span className="text-signal">{String(i + 1).padStart(2, "0")}</span>
+              <span>{item.date || "—"}</span>
             </div>
-          </div>
-        )}
-
-        <motion.div variants={textVariant()}>
-          <p className={styles.sectionSubText}>Recognitions</p>
-          <h2 className={styles.sectionHeadText}>&nbsp;Hackathon & Award</h2>
-          <div className="resume">
-            <button className='app__resume-download-btn' onClick={onButtonClick}><FaDownload className="downIcon" />Resume.pdf</button>
-          </div>
-          <div className="awards">
-            <div className="Hackathon">
-              <img src={Hackathon} className="awards__img" alt="" />
-              <div>
-                <img src={view} className="view" alt="" srcset="" onClick={() => handlePopup(Hackathon)} />
-                <h2 className="text-white font-bold text-[18px] m-2 mt-6">Hackathon</h2>
-                <p className="desc text-secondary text-[16px] p-2">I successfully developed a MERN Full Stack Application, in response to a challenge presented during a Hackathon event.</p>
-              </div>
-            </div>
-            <div className="awards_Legato">
-              <img src={award} className="awards__img" alt="" />
-              <div>
-                <img src={view} className="view" alt="" srcset="" onClick={() => handlePopup(award)} />
-                <h2 className="text-white font-bold text-[18px] m-2 mt-6">Go Above Award</h2>
-                <p className="desc text-secondary text-[16px] p-2">Awarded for exceptional execution of wireframe conversion into functional components, resulting in significant improvement of user experience.</p>
-              </div>
-            </div>
-          </div>
-          
-        </motion.div>
+            <h3 className="mt-8 font-display text-bone text-[26px] sm:text-[30px] tracking-tight leading-tight">{item.title}</h3>
+            <p className="mt-1 text-signal-soft text-[14px]">{item.org}</p>
+            <p className="mt-4 text-[15px] text-muted leading-relaxed flex-1">{item.description}</p>
+            {item.image && (
+              <button
+                type="button"
+                onClick={() => setPreview(item)}
+                className="mt-6 w-fit link-underline font-mono text-[11px] uppercase tracking-[0.16em] text-bone"
+              >
+                View certificate ↗
+              </button>
+            )}
+          </Reveal>
+        ))}
       </div>
-    </div>
+
+      {preview && (
+        <div
+          className="fixed inset-0 z-[90] bg-ink/90 backdrop-blur flex items-center justify-center p-4"
+          onClick={() => setPreview(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={preview.title}
+        >
+          <button
+            type="button"
+            className="absolute top-5 right-5 font-mono text-[12px] uppercase tracking-[0.16em] text-bone border border-white/20 rounded-full px-4 py-2"
+            onClick={() => setPreview(null)}
+          >
+            Close ✕
+          </button>
+          <img
+            src={preview.image}
+            alt={preview.title}
+            className="max-h-[85vh] max-w-full rounded-xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+    </>
   );
 };
 
-export default SectionWrapper(Feedbacks, "resume");
+export default SectionWrapper(Feedbacks, "recognition");

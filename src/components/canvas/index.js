@@ -1,6 +1,6 @@
-import EarthCanvas from "./Earth";
-import BallCanvas from "./Ball";
-import ComputersCanvas from "./Computers";
-import StarsCanvas from "./Stars";
+import { lazy } from "react";
 
-export { EarthCanvas, BallCanvas, ComputersCanvas, StarsCanvas };
+// 3D is split into its own chunks: three.js is only downloaded after the page
+// has loaded, and never for reduced-motion / data-saver visitors.
+export const WorldCanvas = lazy(() => import("./World"));
+export const PhraseModelCanvas = lazy(() => import("./PhraseModels"));

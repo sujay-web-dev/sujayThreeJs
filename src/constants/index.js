@@ -1,400 +1,284 @@
-import {
-  mobile,
-  backend,
-  creator,
-  web,
-  javascript,
-  typescript,
-  reactjs,
-  redux,
-  nodejs,
-  mongodb,
-  git,
-  reformx,
-  threejs,
-  honeyWell,
-  carelon,
-  netflix,
-  covid,
-  hulu,
-  sass,
-  Solidity,
-  hardhat,
-  angular,
-  eventSC,
-  crowdDapp,
-  MERNAdmin,
-  ecomMERN,
-  AdminMern_1,
-} from "../assets";
+import { netflix, covid, hulu, eventSC, crowdDapp, MERNAdmin, ecomMERN, AdminMern_1, award, Hackathon } from "../assets";
 
-export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "resume",
-    title: "Resume"
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+export const profile = {
+  name: "Sujay Wadavadagi",
+  firstName: "Sujay",
+  lastName: "Wadavadagi",
+  role: "AI-Enabled Senior Full Stack Engineer",
+  title: "Technical Lead",
+  location: "Bengaluru, India",
+  timeZone: "Asia/Kolkata",
+  email: "sujaywebdev@gmail.com",
+  phone: "+91 90359 25456",
+  phoneHref: "+919035925456",
+  linkedin: "https://www.linkedin.com/in/sujaywebdev/",
+  github: "https://github.com/sujay-web-dev",
+  twitter: "https://twitter.com/sujayvadavadagi",
+  resume: "/Sujay_Wadavadagi_Resume.pdf",
+  resumeFileName: "Sujay_Wadavadagi_Resume.pdf",
+};
 
+// Page sections, in order. `id` doubles as the anchor and the HUD label source.
+export const sections = [
+  { id: "about", index: "01", title: "About" },
+  { id: "work", index: "02", title: "Experience" },
+  { id: "skills", index: "03", title: "Skills" },
+  { id: "projects", index: "04", title: "Projects" },
+  { id: "recognition", index: "05", title: "Recognition" },
+  { id: "contact", index: "06", title: "Contact" },
 ];
 
-const services = [
-  {
-    title: "Frontend Developer",
-    icon: web,
-  },
-  {
-    title: "Backend Developer",
-    icon: backend,
-  },
-  {
-    title: "Smart Contract Developer",
-    icon: mobile,
-  },
-  {
-    title: "Open Source Contributor",
-    icon: creator,
-  },
+export const stats = [
+  { number: 8, suffix: "+", unit: "years", label: "across banking, aerospace and healthcare" },
+  { prefix: "~", number: 100, suffix: "K", unit: "users", label: "on Fiserv banking login and authentication" },
+  { number: 20, suffix: "%", unit: "faster", label: "sign-in on the multi-tenant unified login" },
+  { number: 6, unit: "auth gaps", label: "fixed in a third-party auth package (2 high-priority)" },
 ];
 
-const technologies = [
+// "I build ___": each phrase has its own procedural 3D model (see canvas/PhraseModels.jsx).
+export const heroPhrases = [
+  { text: "banking applications", context: "Fiserv · ~100K users", model: "shield" },
+  { text: "aerospace software", context: "Honeywell · engine data", model: "turbine" },
+  { text: "healthcare platforms", context: "Carelon · healthcare & insurance", model: "dna" },
+  { text: "multi-tenant platforms", context: "Fiserv · tenant login & admin", model: "layers" },
+  { text: "agentic AI workflows", context: "Devin · human-in-the-loop", model: "core" },
+];
+
+// How long each "I build ___" phrase stays on screen (ms).
+export const PHRASE_MS = 2200;
+
+export const marquee = [
+  "React",
+  "Remix.js",
+  "TypeScript",
+  "Node.js",
+  "Agentic AI",
+  "Devin",
+  "Azure",
+  "Redis",
+  "Playwright",
+  "Auth & MFA",
+  "Multi-tenant",
+  "MongoDB",
+];
+
+export const idCard = [
+  { k: "Role", v: "Technical Lead · Full Stack" },
+  { k: "Base", v: "Bengaluru, India" },
+  { k: "Experience", v: "8+ years" },
+  { k: "Domains", v: "Banking · Aerospace · Healthcare" },
+  { k: "Status", v: "Open to senior / lead roles", live: true },
+];
+
+export const aiWorkflow = [
   {
-    name: "JavaScript",
-    icon: javascript,
+    title: "Specify",
+    text: "Translate Jira requirements into scoped Devin tasks with codebase context, acceptance criteria and explicit constraints.",
   },
   {
-    name: "TypeScript",
-    icon: typescript,
+    title: "Delegate",
+    text: "Use Devin for codebase exploration, implementation, debugging, refactoring and test assistance.",
   },
   {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Redux Toolkit",
-    icon: redux,
-  },
-  {
-    name: "Sass",
-    icon: sass,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
-  {
-    name: "git",
-    icon: git,
-  },
-  {
-    name: "solidity",
-    icon: Solidity,
-  },
-  {
-    name: "hardhat",
-    icon: hardhat,
-  },
-  {
-    name: "angular",
-    icon: angular,
+    title: "Verify",
+    text: "Review every diff: challenge wrong assumptions, limit unrelated edits and separate code fixes from environment issues.",
   },
 ];
 
-const experiences = [
+// Career as releases. Tags label each note; the wording is from the resume.
+export const experiences = [
   {
+    version: "v4.0",
+    year: "2025",
+    status: "current",
+    title: "Technical Lead | Full Stack Engineer",
+    company: "Infinite Computer Solutions",
+    client: "Fiserv",
+    location: "Bengaluru, India",
+    date: "Feb 2025 — Present",
+    highlights: ["~100K users", "20% faster sign-in", "95% vulns resolved"],
+    stack: ["React", "Remix.js", "TypeScript", "Node.js", "Redis", "Playwright", "Azure"],
+    notes: [
+      { tag: "LEAD", text: "Led frontend development and contributed to full-stack delivery of Fiserv enterprise banking applications (login, dashboards, tenant dashboards and administration) serving ~100,000 users." },
+      { tag: "PERF", text: "Helped cut sign-in time on the multi-tenant unified login page by 20%: split the login UI into tenant-specific components and guided backend fixes for redundant tenant/API lookups and Redis-cache outage handling." },
+      { tag: "UX", text: "Replaced generic \"Internal Server Error\" pages with precise, user-facing error messages across multi-step tenant authentication flows, including data-sync failures between chained auth API calls." },
+      { tag: "FIX", text: "Resolved 6 gaps in the third-party authentication package (2 high-priority), including account-lockout and MFA edge cases, plus ~15 password-change, OTP/MFA and self-service issues per month." },
+      { tag: "FEAT", text: "Enhanced tenant-admin user search, invitation and migration workflows used by ~200 tenant admins monthly, including API filter propagation, English/Spanish labels and responsive layouts." },
+      { tag: "SEC", text: "Reviewed remediation of Sonatype and Fortify findings (dependency vulnerabilities, configuration handling), with 95% of identified vulnerabilities resolved." },
+      { tag: "CI", text: "Maintained Playwright end-to-end and regression tests, investigated CI failures and contributed to 10 Azure CI/CD and environment workflows." },
+    ],
+  },
+  {
+    version: "v3.0",
+    year: "2023",
     title: "Full Stack Engineer",
-    company_name: "Honeywell",
-    icon: honeyWell,
-    iconBg: "#ffffff",
-    date: "July 2023 - Present",
-    points: [
-      "Aerospace Engine Management Web Application Development",
-      "Involved in developing aerospace web application tailored to optimize aircraft engine operations. Employing the MERN (MongoDB, Express.js, React, Node.js) stack, orchestrated a comprehensive, full-stack solution to efficiently manage and organize critical data associated with plane engines, further enhanced by blockchain integration through Hyperledger.",
-      "Used blockchain technology developed with Hyperledger Framework, facilitating secure and immutable storage of critical aircraft engine data. Implemented smart contracts to enable seamless transactions within the blockchain network.",
-      "Implemented advanced testing methodologies, leveraging the Jest framework and Selenium, to conduct comprehensive testing and ensure the reliability and robustness of the aerospace web application.",
-      "Have strong understanding of relational databases, particularly SQL Server. ",
-      "Implemented microservice architecture and related stacks, leveraging container technologies such as Docker, ensuring scalability and flexibility of the aerospace web application.",
-      "Embraced agile methodologies for iterative development, fostering quick adaptation to evolving requirements and fostering collaboration within the development team.",
+    company: "RLabs",
+    client: "Honeywell",
+    location: "Bengaluru, India",
+    date: "Jul 2023 — Jul 2024",
+    highlights: ["5 aerospace workflows", "Hyperledger"],
+    stack: ["MongoDB", "Express.js", "React", "Node.js", "TypeScript", "Hyperledger", "Azure"],
+    notes: [
+      { tag: "FEAT", text: "Developed 5 aerospace engine-data management workflows using the MERN stack, TypeScript and Hyperledger integration." },
+      { tag: "UI", text: "Built responsive React interfaces for engine-data visualization and interaction." },
+      { tag: "OPS", text: "Worked with Microsoft Azure, Docker and Kubernetes to support cloud deployment and containerized microservices." },
     ],
   },
   {
-    title: "Software Engineer",
-    company_name: "Carelon Global Solutions",
-    icon: carelon,
-    iconBg: "#ffffff",
-    date: "June 2021 - Present",
-    points: [
-      "Modernization of Legacy Web Application",
-      "I played a crucial role in the modernization of a healthcare application by implementing a user-centered design approach and utilizing React JS, Redux, and Material UI.",
-      "This resulted in a significant 30% improvement in user experience.",
-      "Through collaboration with the backend development, QA, and testing teams, I helped meet product requirements and achieved a 30% reduction in bug reports and improved system stability.",
-      "I was a key contributor to the development of a major healthcare insurance web application using Angular & Typescript. ",
-      "My efforts resulted in the successful delivery of complex screens with extensive field validations, leading to a 25% reduction in errors.",
-      "I ensured seamless integration with the overall application through the development of REST/Web API and thorough testing with Postman.",
+    version: "v2.0",
+    year: "2021",
+    title: "Software Engineer (Senior UI Developer)",
+    company: "Carelon Global Solutions",
+    location: "Bengaluru, India",
+    date: "Jun 2021 — Jul 2023",
+    highlights: ["Legacy UI modernization", "GO ABOVE Award"],
+    stack: ["React", "TypeScript", "Redux", "Material UI", "AG Grid", "Angular"],
+    notes: [
+      { tag: "UI", text: "Modernized legacy healthcare interfaces using React, TypeScript, Redux and Material UI; created reusable components for consistent UX and maintainability." },
+      { tag: "FEAT", text: "Implemented AG Grid tables and Redux state management for data-intensive application screens." },
+      { tag: "FEAT", text: "Developed Angular/TypeScript insurance workflows with extensive field validation and REST/Web API integration; verified endpoints with Postman." },
+      { tag: "TEAM", text: "Collaborated with backend and QA teams to resolve defects and deliver iterative releases." },
     ],
   },
   {
-    title: "Software Engineer",
-    company_name: "REFORMX",
-    icon: reformx,
-    iconBg: "#CBEDFF",
-    date: "Sep 2018 - June 2021",
-    points: [
-      "Developed an in-house web app using React that allowed for Employees to manage HR processes,Recruitment, to increase Recruiter productivity.",
-      "Implemented continuous integration and delivery.",
-      "Used React Axios to call Web APIs to fetch data from backend and update the states in the store of Redux.",
-      "Worked on responsive design and developed a single page responsive website that could be served to desktop, tablets and mobile users using ReactJs.",
+    version: "v1.0",
+    year: "2018",
+    title: "Software Engineer (MERN Stack)",
+    company: "ReformX Technologies",
+    location: "Bengaluru, India",
+    date: "Sep 2018 — Jun 2021",
+    highlights: ["HR & recruitment app"],
+    stack: ["React", "Redux", "Node.js", "Express.js", "MongoDB"],
+    notes: [
+      { tag: "FEAT", text: "Developed an HR and recruitment application using React, Node.js, Express.js and MongoDB." },
+      { tag: "FEAT", text: "Built React functional components with Redux, Hooks and React Router; implemented Express middleware for HTTP request handling." },
+      { tag: "CI", text: "Contributed to continuous integration and delivery workflows for application releases." },
     ],
   },
 ];
 
-const projects = [
+export const skillGroups = [
+  { title: "AI-Assisted Engineering", items: ["Generative AI", "Devin", "Agentic workflows", "Requirement specification", "Human-in-the-loop review"] },
+  { title: "Frontend", items: ["React", "Remix.js", "TypeScript", "JavaScript", "Redux", "Angular", "Material UI", "AG Grid", "HTML5 / CSS3 / SASS"] },
+  { title: "Backend & Data", items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "SQL", "Redis caching"] },
+  { title: "Cloud & Delivery", items: ["Microsoft Azure", "Azure DevOps", "CI/CD", "Docker", "Kubernetes", "Git", "Agile / Scrum"] },
+  { title: "Quality & Security", items: ["Playwright", "End-to-end testing", "Regression validation", "Postman", "Sonatype", "Fortify", "Authentication & sessions", "Role-based access control"] },
+  { title: "Additional", items: ["Multi-tenant applications", "Enterprise blockchain", "Hyperledger", "Solidity"] },
+];
+
+export const recognitions = [
   {
-    domain: "React JS",
-    name: "Netflix Clone",
-    description:
-      "A React JS Web App with Firebase Backend Used TMDB API Key for Movies database ",
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "material ui",
-        color: "green-text-gradient",
-      },
-      {
-        name: "flexbox",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: netflix,
-    web_link: "https://sujayflix.web.app/",
-    source_code_link:
-      "https://github.com/sujay-web-dev/netflix-clone/tree/master",
+    title: "Spark Performer Award",
+    org: "Infinite Computer Solutions",
+    date: "Jul – Sep 2025",
+    description: "Recognized for outstanding project performance and quality delivery following appreciation from the Fiserv delivery manager.",
   },
   {
-    domain: "Smart Contract",
-    name: "Crowd Funding Smart Contract",
-    description: `In this Solidity Smart Contract one can create a Event and others can buy tickets to the event, and details are saved in Ethereum Blockchain`,
-    tags: [
-      {
-        name: "Solidity",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Remix IDE",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Goerli-Ethereum",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: eventSC,
-    web_link:
-      "https://goerli.etherscan.io/address/0x19ded13c0bd2c4d274a7ae5fd8eef2b569cf2d2a",
-    source_code_link:
-      "https://github.com/sujay-web-dev/crowd-funding-smart-contract",
+    title: "GO ABOVE Award",
+    org: "Carelon Global Solutions",
+    date: "Oct 2021",
+    description: "Recognized for modernizing the Prof Modeler UI while meeting UX requirements.",
+    image: award,
   },
   {
-    domain: "MERN Stack",
-    name: "MERN Admin DashBoard",
-    description: `A e-Commerce Back end built with Node Js, Express JS, Mongo DB`,
-    tags: [
-      {
-        name: "Node JS",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Express JS",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "Mongo DB",
-        color: "pink-text-gradient",
-      },
-    ],
+    title: "Hackathon",
+    org: "MERN full-stack challenge",
+    description: "Built a MERN full-stack application in response to a challenge presented during a hackathon event.",
+    image: Hackathon,
+  },
+  {
+    title: "Teaching & mentoring",
+    org: "MERN-stack web development",
+    description: "Mentored developers in HTML, CSS, JavaScript, React, Node.js, Express.js and MongoDB.",
+  },
+];
+
+export const projects = [
+  {
+    domain: "MERN",
+    name: "MERN E-Commerce App",
+    description: "An e-commerce app with a login module, admin dashboard and customer dashboard.",
+    tags: ["React", "Node.js", "MongoDB"],
+    image: ecomMERN,
+    source_code_link: "https://github.com/sujay-web-dev/e-commerce",
+  },
+  {
+    domain: "MERN",
+    name: "MERN Admin Dashboard",
+    description: "An e-commerce admin back end built with Node.js, Express.js and MongoDB.",
+    tags: ["Node.js", "Express", "MongoDB"],
     image: MERNAdmin,
-    web_link: "https://github.com/sujay-web-dev/MERN_Admin_DashBoard",
     source_code_link: "https://github.com/sujay-web-dev/MERN_Admin_DashBoard",
   },
   {
-    domain: "Dapps",
+    domain: "MERN",
+    name: "E-Commerce Back End",
+    description: "An e-commerce back end built with Node.js, Express.js and MongoDB.",
+    tags: ["Node.js", "Express", "MongoDB"],
+    image: AdminMern_1,
+    source_code_link: "https://github.com/sujay-web-dev/bigEcomApp",
+  },
+  {
+    domain: "Web3",
     name: "Dapp Crowd Funding",
-    description: `A e-Commerce Back end built with Node Js, Express JS, Mongo DB`,
-    tags: [
-      {
-        name: "Node JS",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Express JS",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "Mongo DB",
-        color: "pink-text-gradient",
-      },
-    ],
+    description: "A decentralized crowdfunding web app backed by an Ethereum smart contract.",
+    tags: ["Dapp", "Solidity", "Ethereum"],
     image: crowdDapp,
     web_link: "https://sensational-snickerdoodle-6d6dc0.netlify.app/",
     source_code_link: "https://github.com/sujay-web-dev/Dapp-Crowd-Funding",
   },
   {
-    domain: "MERN Stack",
-    name: "BackEnd E-Commerce",
-    description: `A e-Commerce Back end built with Node Js, Express JS, Mongo DB`,
-    tags: [
-      {
-        name: "Node JS",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Express JS",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "Mongo DB",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: AdminMern_1,
-    web_link: "https://github.com/sujay-web-dev/bigEcomApp",
-    source_code_link: "https://github.com/sujay-web-dev/bigEcomApp",
+    domain: "Web3",
+    name: "Event Organization Contract",
+    description: "A Solidity contract where anyone can create an event and others buy tickets, with details stored on Ethereum.",
+    tags: ["Solidity", "Remix IDE", "Goerli"],
+    image: eventSC,
+    web_link: "https://goerli.etherscan.io/address/0xCD9B114a5dAaf4D0B5c4F6e4F138d156A640E754",
+    source_code_link: "https://github.com/sujay-web-dev/event-organization-smart-contract",
   },
   {
-    domain: "React JS",
+    domain: "Web3",
+    name: "Crowd Funding Contract",
+    description: "A Solidity crowdfunding smart contract deployed to the Goerli Ethereum testnet.",
+    tags: ["Solidity", "Remix IDE", "Goerli"],
+    image: eventSC,
+    web_link: "https://goerli.etherscan.io/address/0x19ded13c0bd2c4d274a7ae5fd8eef2b569cf2d2a",
+    source_code_link: "https://github.com/sujay-web-dev/crowd-funding-smart-contract",
+  },
+  {
+    domain: "Web3",
+    name: "Lottery Contract",
+    description: "A Solidity lottery smart contract deployed to the Goerli Ethereum testnet.",
+    tags: ["Solidity", "Remix IDE", "Goerli"],
+    image: eventSC,
+    web_link: "https://goerli.etherscan.io/address/0x28ed4f6f95884062b980220ab52ab7603eefb82e",
+    source_code_link: "https://github.com/sujay-web-dev/Lottery_Solidity",
+  },
+  {
+    domain: "React",
     name: "Covid Tracker",
-    description: `In this web app i have used "disease.sh" for getting covid-19 counts with there API key and used "react-leaflet" for map usage in the web app.`,
-    tags: [
-      {
-        name: "react",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "restapi",
-        color: "green-text-gradient",
-      },
-      {
-        name: "material ui",
-        color: "pink-text-gradient",
-      },
-    ],
+    description: "COVID-19 case tracker using the disease.sh API, with an interactive map built on react-leaflet.",
+    tags: ["React", "REST API", "Leaflet"],
     image: covid,
     web_link: "https://sujay-covid19-tracker.web.app/",
-    source_code_link:
-      "https://github.com/sujay-web-dev/covid-19-tracker/tree/main",
+    source_code_link: "https://github.com/sujay-web-dev/covid-19-tracker/tree/main",
   },
   {
-    domain: "React JS",
+    domain: "React",
+    name: "Netflix Clone",
+    description: "A React app with a Firebase back end, using the TMDB API for the movie catalogue.",
+    tags: ["React", "Firebase", "TMDB API"],
+    image: netflix,
+    web_link: "https://sujayflix.web.app/",
+    source_code_link: "https://github.com/sujay-web-dev/netflix-clone/tree/master",
+  },
+  {
+    domain: "React",
     name: "Hulu Clone",
-    description: `Hulu-clone-App-Made-from-Reactjs-with-Firebase-Backend Used TMDB API Key for Movies database and intergrated into this App. `,
-    tags: [
-      {
-        name: "React JS",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Redux",
-        color: "green-text-gradient",
-      },
-      {
-        name: "css",
-        color: "pink-text-gradient",
-      },
-    ],
+    description: "A React and Redux app with a Firebase back end, using the TMDB API for the movie catalogue.",
+    tags: ["React", "Redux", "Firebase"],
     image: hulu,
     web_link: "https://sujay-hulu.web.app/",
     source_code_link: "https://github.com/sujay-web-dev/hulu-clone",
   },
-  {
-    domain: "Smart Contract",
-    name: "Event Organization Smart Contract",
-    description: `In this Solidity Smart Contract one can create a Event and others can buy tickets to the event, and details are saved in Ethereum Blockchain`,
-    tags: [
-      {
-        name: "Solidity",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Remix IDE",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Goerli-Ethereum",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: eventSC,
-    web_link:
-      "https://goerli.etherscan.io/address/0xCD9B114a5dAaf4D0B5c4F6e4F138d156A640E754",
-    source_code_link:
-      "https://github.com/sujay-web-dev/event-organization-smart-contract",
-  },
-  {
-    domain: "Smart Contract",
-    name: "Lottery Smart Contract",
-    description: `In this Solidity Smart Contract one can create a Event and others can buy tickets to the event, and details are saved in Ethereum Blockchain`,
-    tags: [
-      {
-        name: "Solidity",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Remix IDE",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Goerli-Ethereum",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: eventSC,
-    web_link:
-      "https://goerli.etherscan.io/address/0x28ed4f6f95884062b980220ab52ab7603eefb82e",
-    source_code_link: "https://github.com/sujay-web-dev/Lottery_Solidity",
-  },
-  {
-    domain: "MERN Stack",
-    name: "MERN E-Commerce App",
-    description: `A e-Commerce App built with MERN Stack which includes Login Module , Admin Dashboard & Customer Dashboard`,
-    tags: [
-      {
-        name: "React JS",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Node JS",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Express JS",
-        color: "pink-text-gradient",
-      },
-      {
-        name: "Mongo DB",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: ecomMERN,
-    web_link: "https://github.com/sujay-web-dev/e-commerce",
-    source_code_link: "https://github.com/sujay-web-dev/e-commerce",
-  },
 ];
-
-export { services, technologies, experiences, projects };
