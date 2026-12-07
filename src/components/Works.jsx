@@ -1,125 +1,122 @@
-import React, { useEffect, useState } from "react";
-import Tilt from "react-tilt";
-import { motion } from "framer-motion";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
-import { styles } from "../styles";
-import { github, view} from "../assets";
-import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
+import { Reveal, SectionHeader, SectionWrapper } from "../hoc";
+import { useMediaQuery } from "../hooks";
 
-const ProjectCard = ({
-  index,
-  name,
-  description,
-  tags,
-  image,
-  source_code_link,
-  web_link
-}) => {
+// Floating screenshot that follows the cursor while hovering a project row.
+const HoverPreview = ({ project }) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const onMove = (e) => {
+      if (ref.current) ref.current.style.transform = `translate3d(${e.clientX + 24}px, ${e.clientY - 110}px, 0)`;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
   return (
-      <div className="bg-tertiary p-5 rounded-2xl sm:w-[260px] w-full" >
-        <div className="relative w-full h-[130px]">
-          <img
-            src={image}
-            alt="project_image"
-            className="w-full h-full object-cover rounded-2xl"
+    <div ref={ref} className="fixed left-0 top-0 z-40 pointer-events-none" aria-hidden>
+      <AnimatePresence>
+        {project && (
+          <motion.img
+            key={project.name}
+            src={project.image}
+            alt=""
+            className="w-[340px] aspect-[16/9] object-cover rounded-xl border border-white/10 shadow-2xl"
+            initial={{ opacity: 0, scale: 0.9, rotate: -3 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.25 }}
           />
-
-          <div className="absolute inset-0 flex justify-between m-3 card-img_hover">
-            
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-9 h-9 rounded-full flex justify-center items-center cursor-pointer"
-            >
-              <img
-                src={github}
-                alt="source code"
-                className="w-1/2 h-1/2 object-contain"
-              />
-            </div>
-            <div
-              onClick={() => window.open(web_link, "_blank")}
-              className="black-gradient w-9 h-9 rounded-full flex justify-center items-center cursor-pointer"
-            >
-              <img
-                src={view}
-                alt="source code"
-                className="w-1/2 h-1/2 object-contain"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-3">
-          <h3 className="text-white font-bold text-[20px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px]">{description}</p>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
-            >
-              #{tag.name}
-            </p>
-          ))}
-        </div>
-      </div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
 const Works = () => {
-
-  const [domains, setDomains] = useState(["React JS","MERN Stack","Dapps","Smart Contract","All"]);
-  const [filteredProj, setFilteredProj] = useState(projects)
-
-  const filterDomains = (domain) => {
-    let filteredProjects;
-    if(domain != "All"){
-      filteredProjects = projects.filter(e=>e.domain == domain)
-    }else {
-      filteredProjects=projects;
-    }
-    setFilteredProj(filteredProjects);
-  }
+  const domains = useMemo(() => ["All", ...new Set(projects.map((p) => p.domain))], []);
+  const [domain, setDomain] = useState("All");
+  const [hovered, setHovered] = useState(null);
+  const canHover = useMediaQuery("(hover: hover) and (min-width: 1024px)");
+  const filtered = domain === "All" ? projects : projects.filter((p) => p.domain === domain);
 
   return (
     <>
-      <motion.div className="about_header_details">
-        <p className={`${styles.sectionSubText} `}>My work</p>
-        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
-      </motion.div>
-
-      <div className="w-full flex about_header_details">
-        <motion.p
-          // variants={fadeIn("", "", 0.1, 1)}
-          className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
-        >
-          Following projects showcases my skills and experience through
-          real-world examples of my work. Each project is briefly described with
-          links to code repositories and live demos in it. It reflects my
-          ability to solve complex problems, work with different technologies,
-          and manage projects effectively.
-        </motion.p>
+      <SectionHeader id="projects" kicker="Side projects · open source" />
+      <div className="mt-14 flex flex-wrap items-end justify-between gap-6">
+        <Reveal as="h2" className="font-display text-bone text-[40px] sm:text-[64px] leading-[1] tracking-tight">
+          Things I built<span className="text-signal">.</span>
+        </Reveal>
+        <Reveal delay={0.1} className="flex flex-wrap gap-2" >
+          {domains.map((d) => (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={domain === d}
+              onClick={() => setDomain(d)}
+              className={`rounded-full px-4 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] border transition-colors ${
+                domain === d ? "bg-bone text-ink border-bone" : "border-white/15 text-muted hover:text-bone hover:border-white/40"
+              }`}
+            >
+              {d}
+            </button>
+          ))}
+        </Reveal>
       </div>
 
-      <div className="domains">
-        {domains?.map((e)=>(
-          <button key={e} onClick={() => filterDomains(e)} className="domains__each">
-            <h2>{e}</h2>
-          </button>
+      {canHover && <HoverPreview project={hovered} />}
+
+      <ul className="mt-12 border-t border-white/10" onPointerLeave={() => setHovered(null)}>
+        {filtered.map((project, i) => (
+          <li key={project.name} onPointerEnter={() => setHovered(project)} className="project-row group border-b border-white/10">
+            <div className="grid grid-cols-[40px_1fr] md:grid-cols-[60px_1.3fr_1fr_180px] gap-x-4 gap-y-3 items-center py-6">
+              <span className="font-mono text-[12px] text-muted group-hover:text-signal transition-colors">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="flex items-center gap-4 min-w-0">
+                {!canHover && (
+                  <img src={project.image} alt="" loading="lazy" className="h-14 w-24 flex-none rounded-md object-cover border border-white/10" />
+                )}
+                <h3 className="font-display text-bone text-[22px] sm:text-[30px] leading-tight tracking-tight transition-transform duration-500 group-hover:translate-x-2">
+                  {project.name}
+                </h3>
+              </div>
+              <p className="col-start-2 md:col-start-auto text-[14px] text-muted leading-relaxed">
+                {project.description}
+                <span className="block mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white/40">
+                  {project.tags.join(" · ")}
+                </span>
+              </p>
+              <div className="col-start-2 md:col-start-auto flex gap-2 md:justify-end font-mono text-[12px] uppercase tracking-[0.12em]">
+                <a
+                  href={project.source_code_link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-full border border-white/15 px-3 py-1.5 text-bone hover:bg-bone hover:text-ink transition-colors"
+                >
+                  Code ↗
+                </a>
+                {project.web_link && (
+                  <a
+                    href={project.web_link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="rounded-full border border-white/15 px-3 py-1.5 text-bone hover:bg-signal hover:border-signal hover:text-ink transition-colors"
+                  >
+                    Live ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </li>
         ))}
-      </div>
-
-      <div className="mt-10 flex flex-wrap gap-7 about_header_details">
-        {filteredProj?.map((project, index) => (
-          <ProjectCard key={`project-${index}`} index={index} {...project} />
-        ))}
-      </div>
+      </ul>
     </>
   );
 };
 
-export default SectionWrapper(Works, "");
+export default SectionWrapper(Works, "projects");
